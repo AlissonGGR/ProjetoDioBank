@@ -1,66 +1,40 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <h1>🏦 Projeto DioBank - IA para Geração de SQL com Linguagem Natural</h1>
+# DioBank — Linguagem natural para SQL
 
-  <p>
-    Este projeto foi desenvolvido como parte do desafio final da formação de Inteligência Artificial aplicada à geração de SQL da <strong>DIO (Digital Innovation One)</strong>. O objetivo foi criar um agente inteligente capaz de interpretar perguntas em linguagem natural e traduzi-las em consultas SQL válidas para um banco de dados MySQL.
-  </p>
+Projeto educacional da DIO que explora a integração de modelos de linguagem com um banco MySQL para converter perguntas em consultas SQL.
 
-  <h2>🎯 Objetivo do Projeto</h2>
-  <ul>
-    <li>Desenvolver uma aplicação com interface interativa usando <strong>Streamlit</strong>.</li>
-    <li>Conectar a um banco de dados <strong>MySQL</strong> real com tabelas relacionadas.</li>
-    <li>Utilizar a <strong>API da OpenAI</strong> para geração de consultas SQL a partir de linguagem natural.</li>
-    <li>Demonstrar conhecimento em integração de IA com aplicações reais.</li>
-  </ul>
+## Tecnologias
 
-  <h2>🧠 Tecnologias Utilizadas</h2>
-  <ul>
-    <li>Python 3.11</li>
-    <li>Streamlit</li>
-    <li>Panda</li>
-    <li>MySQL</li>
-    <li>MySQL Connector (mysql-connector-python)</li>
-    <li>OpenAI API (ChatGPT)</li>
-    <li>dotenv para gerenciamento de variáveis sensíveis</li>
-  </ul>
+Python, Streamlit, MySQL, OpenAI API, pandas e python-dotenv.
 
-  <h2>📂 Estrutura do Projeto</h2>
-  <ul>
-    <li><code>agentes/terminal_agent.py</code> – Arquivo principal com interface e integração</li>
-    <li><code>protocolos/prompt.json</code> – Arquivo com o prompt de sistema usado para gerar SQL</li>
-    <li><code>.env</code> – Contém as variáveis de ambiente (chave da OpenAI e credenciais do banco)</li>
-  </ul>
+## Estrutura
 
-  <h2>⚙️ Configuração e Execução</h2>
-  <ol>
-    <li>Clone o repositório</li>
-    <li>Crie e ative um ambiente virtual</li>
-    <li>Instale as dependências com <code>pip install -r requirements.txt</code></li>
-    <li>Preencha o arquivo <code>.env</code> com sua chave OpenAI e credenciais do banco</li>
-    <li>Execute o projeto com <code>streamlit run agentes/terminal_agent.py</code></li>
-  </ol>
+- agentes/terminal_agent.py: agente de terminal.
+- agentes/streamlit_agent.py: interface Streamlit.
+- protocolos/prompt.json: instruções do agente.
+- requirements.txt: dependências.
+- .env.example: modelo de configuração local.
 
-  <h2>🚀 Resultado</h2>
-  <p>O agente foi capaz de compreender perguntas como:</p>
-  <ul>
-    <li>"Me mostre todos os clientes"</li>
-    <li>"Quais pagamentos foram feitos em 2025?"</li>
-    <li>"Liste as movimentações de valor acima de 5000"</li>
-  </ul>
+## Configuração
 
-  <p>Essas perguntas foram convertidas automaticamente em SQL e executadas no banco de dados.</p>
+Crie um ambiente virtual, instale as dependências e copie .env.example para .env. Preencha os parâmetros localmente, sem publicar credenciais.
 
-  <h2>📝 Conclusão</h2>
-  <p>
-    O projeto demonstra com sucesso a aplicação de Inteligência Artificial para traduzir linguagem natural em consultas SQL, conectando teoria e prática em um cenário real. É uma base sólida para evoluir sistemas inteligentes de análise de dados com foco no usuário final.
-  </p>
+~~~bash
+python -m venv .venv
+pip install -r requirements.txt
+~~~
 
-  <hr />
-  <p>Desenvolvido por <strong>Alisson Ramos</strong> – 2025</p>
-</body>
-</html>
+Com o ambiente ativado, execute:
+
+~~~bash
+python agentes/terminal_agent.py
+~~~
+
+Ou utilize a interface web:
+
+~~~bash
+streamlit run agentes/streamlit_agent.py
+~~~
+
+## Segurança
+
+Utilize exclusivamente um banco de demonstração, com dados fictícios e um usuário de leitura restrita. Consultas geradas por modelos de linguagem precisam de validação antes da execução. Não utilize este protótipo diretamente em bancos de produção.
